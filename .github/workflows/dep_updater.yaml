@@ -19,11 +19,13 @@ jobs:
       - name: temporarily change package name for cargo-upgrade to work
         run: sed -i "s/{{project\-name}}/axum-template/" Cargo.toml
         working-directory: ./axum-template
+      - name: run cargo update
+        run: cargo update
       - name: run cargo-upgrade
         run: cargo upgrade
         working-directory: ./axum-template
       - name: restore package name
-        run: sed -i "s/axum\-template/{{project-name}}/" Cargo.toml
+        run: sed -i "s/axum\-template/{{project-name}}/" Cargo.toml && sed -i "s/axum\-template/{{project-name}}/" Cargo.lock
         working-directory: ./axum-template
       - name: verify that build works correctly
         run: echo -e "[values]\nadditional_routes = \"\"" > values.toml && cargo generate -a --path axum-template -n axum-template-test --values-file values.toml && cd axum-template-test && cargo check
