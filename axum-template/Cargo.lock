@@ -88,7 +88,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "axum-template-update-test"
+name = "axum-template"
 version = "0.1.0"
 dependencies = [
  "anyhow",
