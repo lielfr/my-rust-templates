@@ -19,6 +19,8 @@ jobs:
       - name: temporarily change package name for cargo-upgrade to work
         run: sed -i "s/{{project\-name}}/axum-template/" Cargo.toml
         working-directory: ./axum-template
+      - name: run cargo update
+        run: cargo update
       - name: run cargo-upgrade
         run: cargo upgrade
         working-directory: ./axum-template
